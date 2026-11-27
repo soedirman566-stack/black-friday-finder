@@ -1,0 +1,148 @@
+/* TagDrop: a dark, tag-orange deal board. System fonts only, no loads. */
+
+:root {
+  --bg: #14100c;
+  --panel: #1f1811;
+  --panel-2: #2a2015;
+  --ink: #f7ead9;
+  --muted: #c9ae8d;
+  --accent: #ff7a1a;
+  --accent-ink: #1a0e02;
+  --good: #39d98a;
+  --mid: #ffd23e;
+  --meh: #b9a48c;
+  --bad: #ff5d5d;
+  --line: #3d2c1a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+}
+
+.hero {
+  padding: 2.2rem 1.1rem 1.2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.brand {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  margin: 0 0 0.4rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.08;
+  margin: 0 0 0.6rem;
+}
+
+.lede { color: var(--muted); max-width: 46rem; margin: 0 0 0.6rem; font-size: 1.05rem; }
+.summary { color: var(--accent); font-weight: 600; margin: 0; }
+
+.controls {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: end;
+}
+
+.control { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--muted); }
+.control.search { flex: 1 1 220px; }
+.control.check { flex-direction: row; align-items: center; gap: 0.45rem; padding-bottom: 0.5rem; color: var(--ink); }
+
+input[type="search"], select {
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 1rem;
+  min-height: 2.6rem;
+}
+
+input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+
+.count { max-width: 1100px; margin: 0 auto; padding: 0.2rem 1.1rem 0.8rem; color: var(--muted); }
+
+.grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.1rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.store { font-weight: 700; color: var(--accent); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.06em; }
+.discount { background: var(--accent); color: var(--accent-ink); font-weight: 800; border-radius: 2rem; padding: 0.15rem 0.6rem; }
+
+.product { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+.category { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+.prices { display: flex; gap: 0.7rem; align-items: baseline; }
+.sale { font-size: 1.7rem; font-weight: 800; }
+.usual { color: var(--muted); text-decoration: line-through; }
+.saves { margin: 0; color: var(--good); font-weight: 600; }
+
+.verdict { margin: 0.2rem 0 0; font-weight: 800; text-transform: uppercase; font-size: 0.82rem; letter-spacing: 0.05em; }
+.verdict-new-low { color: var(--good); }
+.verdict-strong { color: var(--mid); }
+.verdict-routine { color: var(--meh); }
+.verdict-inflated { color: var(--bad); }
+
+.evidence { margin: 0; color: var(--ink); }
+.note { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.cheaper { margin: 0; font-weight: 700; color: var(--bad); }
+.cheaper.best { color: var(--good); }
+
+.card-foot { margin-top: auto; display: flex; flex-direction: column; gap: 0.35rem; padding-top: 0.5rem; }
+.buy {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.8rem;
+}
+.checked, .source { color: var(--muted); font-size: 0.82rem; }
+.source { margin: 0; }
+
+.empty { grid-column: 1 / -1; color: var(--muted); font-size: 1.05rem; }
+
+.how { max-width: 1100px; margin: 0 auto; padding: 0.5rem 1.1rem 1.5rem; color: var(--muted); }
+.how h2 { color: var(--ink); }
+.how strong { color: var(--ink); }
+
+footer { border-top: 1px solid var(--line); padding: 1.1rem; text-align: center; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .controls { flex-direction: column; align-items: stretch; }
+  .control.search { flex: none; }
+  .control.check { padding-bottom: 0; }
+  .sale { font-size: 1.5rem; }
+}

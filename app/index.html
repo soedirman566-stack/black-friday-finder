@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TagDrop — Black Friday deals, checked by hand</title>
+<meta name="description" content="TagDrop lists real Black Friday and Cyber Monday deals, each price read at its store on Fri 27 Nov 2026, with an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="brand">🏷️ TagDrop</p>
+  <h1>Black Friday deals, checked by hand.</h1>
+  <p class="lede">Every price below was read at the store named, on the day named. Each deal carries an honest verdict — new low, strong, or just a routine sale wearing a big percentage.</p>
+  <p id="summary" class="summary"></p>
+</header>
+
+<section class="controls" aria-label="Deal finder controls">
+  <label class="control search">
+    <span>Search deals</span>
+    <input id="search" type="search" placeholder="Try “headphones”, “OLED”, “Kindle”…" autocomplete="off">
+  </label>
+  <label class="control">
+    <span>Category</span>
+    <select id="category"></select>
+  </label>
+  <label class="control">
+    <span>Store</span>
+    <select id="store"></select>
+  </label>
+  <label class="control">
+    <span>Discount at least</span>
+    <select id="discount">
+      <option value="0">Any discount</option>
+      <option value="20">20% off</option>
+      <option value="40">40% off</option>
+      <option value="50">50% off</option>
+    </select>
+  </label>
+  <label class="control">
+    <span>Sort by</span>
+    <select id="sort">
+      <option value="score">Best deals first</option>
+      <option value="discount">Biggest discount</option>
+      <option value="savings">Biggest saving ($)</option>
+      <option value="price-low">Price: low to high</option>
+      <option value="price-high">Price: high to low</option>
+    </select>
+  </label>
+  <label class="control check">
+    <input id="only-real" type="checkbox">
+    <span>Only real deals (hide routine sales)</span>
+  </label>
+</section>
+
+<p id="count" class="count" role="status"></p>
+<main id="grid" class="grid"></main>
+
+<section class="how">
+  <h2>How TagDrop verdicts work</h2>
+  <ul>
+    <li><strong>New low</strong> — the cheapest this product has ever been, per price trackers and the store's own history.</li>
+    <li><strong>Strong deal</strong> — a real cut against the price the product actually sells for, not just its list price.</li>
+    <li><strong>Routine sale</strong> — a genuine discount that shows up often, or one another store beats today.</li>
+    <li><strong>Inflated</strong> — the percentage is theatre: the “usual” price is one nobody really pays.</li>
+  </ul>
+  <p>Prices were checked on Friday 27 November 2026 (UTC times on each card) at the store or source named on the card. Black Friday prices move fast — confirm the price on the store page before you pay.</p>
+</section>
+
+<footer>
+  <p>TagDrop — an independent deal finder. Store links go straight to the store; prices and stock can change at any time.</p>
+</footer>
+
+<script type="module" src="/main.js"></script>
+</body>
+</html>
